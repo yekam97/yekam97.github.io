@@ -8,6 +8,7 @@ import { translations } from '@/lib/translations';
 import { getProjects } from '@/lib/projects';
 import PageCta from './PageCta';
 import SubpageFooter from './SubpageFooter';
+import AppsShowcase from './AppsShowcase';
 import subpage from './Subpage.module.css';
 import styles from './ProyectoPage.module.css';
 
@@ -45,142 +46,104 @@ export default function ProyectoPage({ slug }) {
         <p className={styles.year}>{project.year}</p>
       </div>
 
-      <div className={styles.grid}>
-        <div className={styles.gallery}>
-          <motion.div
-            key={shot}
-            className={styles.shot}
-            initial={{ opacity: 0.4, scale: 0.985 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35 }}
-          >
-            {item.type === 'video' ? (
-              <video src={item.src} poster={item.poster} controls playsInline preload="metadata" aria-label={item.caption || project.title} />
-            ) : (
-              <img src={item.src} alt={item.caption || project.title} />
-            )}
-          </motion.div>
-          {item.caption && <p className={styles.caption}>{item.caption}</p>}
-          {count > 1 && (
-            <div className={styles.thumbs} role="tablist" aria-label={isEs ? 'Imágenes y video del proyecto' : 'Project images and video'}>
-              {media.map((m, i) => (
-                <button
-                  key={m.src}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === shot}
-                  aria-label={m.type === 'video' ? (isEs ? 'Ver el video' : 'Watch the video') : undefined}
-                  className={`${styles.thumb} ${i === shot ? styles.thumbActive : ''}`}
-                  style={i === shot ? { borderColor: accent } : undefined}
-                  onClick={() => setShot(i)}
-                >
-                  <img src={m.type === 'video' ? m.poster : m.src} alt="" loading="lazy" />
-                  {m.type === 'video' && <span className={styles.play} aria-hidden="true">▶</span>}
-                </button>
-              ))}
+      {project.apps ? (
+        <AppsShowcase project={project} accent={accent} />
+      ) : (
+        <>
+          <div className={styles.grid}>
+            <div className={styles.gallery}>
+              <motion.div
+                key={shot}
+                className={styles.shot}
+                initial={{ opacity: 0.4, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35 }}
+              >
+                {item.type === 'video' ? (
+                  <video src={item.src} poster={item.poster} controls playsInline preload="metadata" aria-label={item.caption || project.title} />
+                ) : (
+                  <img src={item.src} alt={item.caption || project.title} />
+                )}
+              </motion.div>
+              {item.caption && <p className={styles.caption}>{item.caption}</p>}
+              {count > 1 && (
+                <div className={styles.thumbs} role="tablist" aria-label={isEs ? 'Imágenes y video del proyecto' : 'Project images and video'}>
+                  {media.map((m, i) => (
+                    <button
+                      key={m.src}
+                      type="button"
+                      role="tab"
+                      aria-selected={i === shot}
+                      aria-label={m.type === 'video' ? (isEs ? 'Ver el video' : 'Watch the video') : undefined}
+                      className={`${styles.thumb} ${i === shot ? styles.thumbActive : ''}`}
+                      style={i === shot ? { borderColor: accent } : undefined}
+                      onClick={() => setShot(i)}
+                    >
+                      <img src={m.type === 'video' ? m.poster : m.src} alt="" loading="lazy" />
+                      {m.type === 'video' && <span className={styles.play} aria-hidden="true">▶</span>}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </div>
 
-        <div className={styles.info}>
-          <p className={styles.description}>{project.description}</p>
+            <div className={styles.info}>
+              <p className={styles.description}>{project.description}</p>
 
-          {project.highlights && (
-            <ul className={styles.results}>
-              {project.highlights.map((h) => (
-                <li key={h.label}>
-                  <strong style={{ color: accent }}>{h.value}</strong>
-                  <span>{h.label}</span>
-                </li>
-              ))}
-            </ul>
-          )}
+              {project.highlights && (
+                <ul className={styles.results}>
+                  {project.highlights.map((h) => (
+                    <li key={h.label}>
+                      <strong style={{ color: accent }}>{h.value}</strong>
+                      <span>{h.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
-          {project.badge && (
-            <p className={styles.published}>
-              <span aria-hidden="true">✓</span> {project.badge}
-            </p>
-          )}
-
-          {project.links && (
-            <div className={styles.links}>
-              {project.links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={l.primary ? 'btn-neon' : 'btn-outline'}
-                >
-                  {l.label} →
-                </a>
-              ))}
+              {project.links && (
+                <div className={styles.links}>
+                  {project.links.map((l) => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={l.primary ? 'btn-neon' : 'btn-outline'}
+                    >
+                      {l.label} →
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </div>
+          </div>
 
-      {(project.details || project.technologies) && (
-        <div className={styles.more}>
-          {project.details && (
-            <section>
-              <h2 className={styles.h2}>{project.detailsTitle || t('detalles')}</h2>
-              <ul className={subpage.bullets}>
-                {project.details.map((d, i) => (
-                  <li key={i}>{d}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {project.technologies && (
-            <section>
-              <h2 className={styles.h2}>{t('tecnologias')}</h2>
-              <div className={styles.tags}>
-                {project.technologies.map((tag, i) => (
-                  <span key={i} className={styles.tag}>{tag}</span>
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
-      )}
-
-      {project.apps && (
-        <section className={styles.apps}>
-          <h2 className={styles.h2}>{isEs ? 'Más apps que he desarrollado' : 'More apps I have built'}</h2>
-          <div className={styles.appList}>
-            {project.apps.map((app) => (
-              <article key={app.name} className={styles.app}>
-                <img className={styles.appImg} src={app.image} alt={`${app.name}: ${app.kind}`} loading="lazy" />
-                <div className={styles.appBody}>
-                  <span className={styles.appStatus} style={{ color: accent }}>{app.status}</span>
-                  <h3 className={styles.appName}>{app.name}</h3>
-                  <p className={styles.appKind}>{app.kind}</p>
-                  <p className={styles.appText}>{app.description}</p>
+          {(project.details || project.technologies) && (
+            <div className={styles.more}>
+              {project.details && (
+                <section>
+                  <h2 className={styles.h2}>{t('detalles')}</h2>
                   <ul className={subpage.bullets}>
-                    {app.points.map((pt, i) => (
-                      <li key={i}>{pt}</li>
+                    {project.details.map((d, i) => (
+                      <li key={i}>{d}</li>
                     ))}
                   </ul>
+                </section>
+              )}
+              {project.technologies && (
+                <section>
+                  <h2 className={styles.h2}>{t('tecnologias')}</h2>
                   <div className={styles.tags}>
-                    {app.technologies.map((tag, i) => (
+                    {project.technologies.map((tag, i) => (
                       <span key={i} className={styles.tag}>{tag}</span>
                     ))}
                   </div>
-                  {app.links && (
-                    <div className={styles.links}>
-                      {app.links.map((l) => (
-                        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="btn-neon">
-                          {l.label} →
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+                </section>
+              )}
+            </div>
+          )}
+        </>
       )}
 
       <div className={styles.nextRow}>
