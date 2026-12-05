@@ -8,7 +8,7 @@ import { translations } from '@/lib/translations';
 import { getProjects } from '@/lib/projects';
 import PageCta from './PageCta';
 import SubpageFooter from './SubpageFooter';
-import AppsShowcase from './AppsShowcase';
+import Showcase from './Showcase';
 import subpage from './Subpage.module.css';
 import styles from './ProyectoPage.module.css';
 
@@ -46,8 +46,8 @@ export default function ProyectoPage({ slug }) {
         <p className={styles.year}>{project.year}</p>
       </div>
 
-      {project.apps ? (
-        <AppsShowcase project={project} accent={accent} />
+      {project.items ? (
+        <Showcase project={project} accent={accent} />
       ) : (
         <>
           <div className={styles.grid}>
